@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sizor — image dimensions</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-name">Sizor</span>
+        <span class="brand-tag">true pixel size</span>
+      </div>
+      <p class="lede">
+        Drop files or choose images. Pixel size is always shown; DPI comes from embedded metadata
+        (EXIF, JFIF, or PNG <code>pHYs</code>) when the file includes it—not from your display.
+      </p>
+    </header>
+
+    <section class="dropzone" id="dropzone" aria-label="Drop images here">
+      <input
+        type="file"
+        id="file-input"
+        class="file-input"
+        accept="image/*,.svg"
+        multiple
+        aria-label="Choose image files"
+      />
+      <div class="dropzone-inner">
+        <p class="dropzone-title">Drop images here</p>
+        <p class="dropzone-hint">or <label for="file-input" class="linklike">browse</label></p>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery" aria-live="polite"></section>
+
+    <template id="card-template">
+      <article class="card">
+        <div class="card-preview-wrap">
+          <img class="card-preview" alt="" decoding="async" />
+        </div>
+        <div class="card-body">
+          <p class="card-name"></p>
+          <p class="card-dims"><span class="w"></span> × <span class="h"></span> px</p>
+          <p class="card-ratio"></p>
+          <p class="card-dpi"></p>
+        </div>
+        <button type="button" class="card-remove" aria-label="Remove">×</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
